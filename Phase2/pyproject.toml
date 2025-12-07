@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phase2"
+version = "1.0.0"
+description = ""
+license = "Apache-2.0"
+dependencies = [
+    "flwr[simulation]>=1.10.0",
+    "flwr-datasets[vision]>=0.3.0",
+    "torch>=2.2.1",
+    "torchvision>=0.17.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "Federated Learning"
+
+[tool.flwr.app.components]
+serverapp = "phase2.server_app:app"
+clientapp = "phase2.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 10
+fraction-train = 0.5
+local-epochs = 3
+lr = 0.001
+model-type = "ResNet1D"
+
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+options.num-supernodes = 4
+options.verbose = true
+
+# Configuration for CNN-LSTM model
+[tool.flwr.app.config.cnnlstm]
+num-server-rounds = 5
+fraction-train = 1.0
+local-epochs = 3
+lr = 0.001
+model-type = "CNN_LSTM"
+
+# Configuration for ResNet1D model
+[tool.flwr.app.config.resnet1d]
+num-server-rounds = 5
+fraction-train = 1.0
+local-epochs = 3
+lr = 0.001
+model-type = "ResNet1D"
+
+# Configuration for CNN1D model
+[tool.flwr.app.config.cnn1d]
+num-server-rounds = 5
+fraction-train = 1.0
+local-epochs = 3
+lr = 0.001
+model-type = "CNN1D"
+
+# Configuration for SE-ResNet1D model
+[tool.flwr.app.config.seresnet1d]
+num-server-rounds = 5
+fraction-train = 1.0
+local-epochs = 3
+lr = 0.001
+model-type = "SE-ResNet1D"
+
+[tool.flwr.federations.cnnlstm]
+options.num-supernodes = 4
+options.run-config = "cnnlstm"
+
+[tool.flwr.federations.resnet1d]
+options.num-supernodes = 4
+options.run-config = "resnet1d"
+
+[tool.flwr.federations.cnn1d]
+options.num-supernodes = 4
+options.run-config = "cnn1d"
+
+[tool.flwr.federations.seresnet1d]
+options.num-supernodes = 4
+options.run-config = "seresnet1d"

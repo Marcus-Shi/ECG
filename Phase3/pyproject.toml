@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phase3"
+version = "1.0.0"
+description = "Hierarchical Federated Learning for ECG"
+license = "Apache-2.0"
+dependencies = [
+    "flwr[simulation]>=1.23.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "numpy",
+    "scikit-learn",  
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.flwr.app]
+publisher = "flwrlab"
+
+[tool.flwr.app.components]
+serverapp = "phase3.server_app:app"
+clientapp = "phase3.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 20
+fraction-evaluate = 1.0
+learning-rate = 0.0001
+batch-size = 1
+data-path = "/home/ik2200-2025-g3/datasets/Phase3_data"
+
+# Hierarchical FL Parameters
+kappa-1 = 1
+kappa-2 = 3
+
+[tool.flwr.federations]
+default = "local-simulation"
+
+[tool.flwr.federations.local-simulation]
+# Suppose we want to divide it into 50 clusters (based on the labels in the 8th column of y_train).
+options.num-supernodes = 50  
+
+[tool.flwr.federations.local-simulation-gpu]
+options.num-supernodes = 50
+options.backend.client-resources.num-cpus = 4
+options.backend.client-resources.num-gpus = 0.05
